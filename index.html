@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web site yangu — Kujifunza Programming</title>
+    <meta name="description" content="Tovuti ndogo ya kujifunzia programming — fomu ya usajili, muhtasari wa kozi, na mtazamo wa kisasa">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#0f1724;
+            --card:#0b1220;
+            --accent:#7c3aed;
+            --muted:#94a3b8;
+            --glass: rgba(255,255,255,0.04);
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(180deg,#071024 0%, #071a2a 60%);
+            color:#e6eef8;
+            -webkit-font-smoothing:antialiased;
+            line-height:1.4;
+            padding:32px;
+        }
+        /* animated gradient subtle movement */
+        body::before{
+            content:'';position:fixed;inset:0;z-index:-1;opacity:0.06;background:linear-gradient(60deg,#7c3aed33,#06b6d433);filter:blur(40px);transform:translateZ(0);pointer-events:none
+        }
+        .container{max-width:1100px;margin:0 auto}
+        header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+        .brand{display:flex;gap:12px;align-items:center}
+        .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;transform:translateY(-6px);opacity:0}
+        nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+        .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+        .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);padding:28px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6);transform:translateY(10px);opacity:0}
+        h1{margin:0 0 12px 0;font-size:28px}
+        p.lead{color:var(--muted);margin:0 0 18px 0}
+        .features{display:flex;gap:12px;margin-top:16px}
+        .feat{background:var(--glass);padding:12px;border-radius:10px;color:var(--muted);font-size:14px;transform:translateY(8px);opacity:0}
+        /* Form styles */
+        form.card{background:var(--card);padding:20px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);transform:translateY(10px);opacity:0}
+        label{display:block;font-size:13px;margin:10px 0 6px;color:var(--muted)}
+        input,button{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+        input::placeholder{color:#6b7280}
+        input:focus{outline:2px solid rgba(124,58,237,0.18);border-color:rgba(124,58,237,0.6);background:rgba(255,255,255,0.02)}
+        .small{font-size:13px;color:var(--muted);margin-top:8px}
+        button{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;color:white;font-weight:600;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+        button:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 12px 40px rgba(12,8,46,0.6)}
+        .success{display:none;background:#052e13;color:#b7f5c2;padding:10px;border-radius:8px;margin-top:10px;opacity:0;transform:translateY(6px)}
+        footer{color:var(--muted);margin-top:28px;text-align:center;font-size:14px}
+        @media(max-width:880px){
+            .hero{grid-template-columns:1fr;}
+            nav a{display:none}
+        }
+
+        /* entrance animations */
+        @keyframes floatUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+        @media (prefers-reduced-motion: no-preference){
+            body.animate .logo{animation:floatUp .6s cubic-bezier(.2,.9,.3,1) .05s both}
+            body.animate .hero-card{animation:floatUp .6s cubic-bezier(.2,.9,.3,1) .12s both}
+            body.animate form.card{animation:floatUp .6s cubic-bezier(.2,.9,.3,1) .18s both}
+            body.animate .feat{animation:floatUp .5s cubic-bezier(.2,.9,.3,1) var(--d, .22s) both}
+            body.animate .success{animation:floatUp .45s cubic-bezier(.2,.9,.3,1) .5s both}
+        }
+    </style>
+    <script>
+        // handle form submit and add subtle entrance animations
+        function handleSubmit(e){
+            e.preventDefault();
+            const name = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if(!name || !email){
+                alert('Tafadhali jaza majina na email');
+                return;
+            }
+            const success = document.getElementById('success');
+            success.style.display = 'block';
+            // trigger animation (prefers-reduced-motion considered in CSS)
+            success.style.opacity = '1';
+            e.target.reset();
+            setTimeout(()=>{success.style.opacity='0';success.style.display='none'},4000);
+        }
+
+        document.addEventListener('DOMContentLoaded', ()=>{
+            // add animate class to body to start entrance transitions
+            requestAnimationFrame(()=>{document.body.classList.add('animate');});
+            // stagger feature items using CSS variable
+            document.querySelectorAll('.feat').forEach((el,i)=>el.style.setProperty('--d', (0.22 + i*0.06) + 's'));
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">VP</div>
+                <div>
+                    <div style="font-weight:700">Villa Practice</div>
+                    <div style="font-size:13px;color:var(--muted)">Kujifunza HTML & UI</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#">Nyumbani</a>
+                <a href="#about">Kursa</a>
+                <a href="#contact">Wasiliana</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-card">
+                <h1>Karibu — Jifunze programming kwa hatua</h1>
+                <p class="lead">Tovuti hii ni mfano wa ukurasa wa kujifunzia. Unaweza kuiga muundo, fomu ya usajili, na mtindo wa kisasa wa CSS.</p>
+                <div class="features">
+                    <div class="feat">Responsive</div>
+                    <div class="feat">Accessibile</div>
+                    <div class="feat">Creative UI</div>
+                </div>
+            </div>
+
+            <aside>
+                <form class="card" onsubmit="handleSubmit(event)" aria-labelledby="signupTitle">
+                    <div id="signupTitle" style="font-weight:700;margin-bottom:6px">Jisajili kwa Kozi</div>
+                    <div class="small">Pata updates za bure na mafunzo ya vitendo.</div>
+                    <label for="username">Jina la mwanafunzi</label>
+                    <input type="text" id="username" name="username" placeholder="Andika jina lako" required>
+
+                    <label for="email">Barua pepe</label>
+                    <input type="email" id="email" name="email" placeholder="jina@example.com" required>
+
+                    <label for="number">Namba ya simu (hiari)</label>
+                    <input type="tel" id="number" name="number" placeholder="07xxxxxxx">
+
+                    <label for="password">Nywila (hiari)</label>
+                    <input type="password" id="password" name="password" placeholder="Chagua nywila salama">
+
+                    <button type="submit">Jisajili</button>
+                    <div id="success" class="success">Asante! Tumepokea maelezo yako.</div>
+                </form>
+            </aside>
+        </section>
+
+        <section id="about" style="margin-top:18px">
+            <div class="hero-card">
+                <h2 style="margin-top:0">Kursi za msingi</h2>
+                <p class="small">Tuna modules fupi za HTML, CSS, na JavaScript. Lengo ni kukusaidia kujenga kurasa zinazovutia na zinazofanya kazi vizuri kwenye vifaa vyote.</p>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Villa Practice — Imekujengwa kwa ajili ya kujifunza
+        </footer>
+    </div>
+</body>
+</html>
